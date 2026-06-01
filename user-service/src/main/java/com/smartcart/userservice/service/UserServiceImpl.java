@@ -6,6 +6,7 @@ import com.smartcart.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.smartcart.userservice.security.JwtUtil;
 
 @Service
 @RequiredArgsConstructor
@@ -14,7 +15,7 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
     private final PasswordEncoder passwordEncoder;
-
+private final JwtUtil jwtUtil;
     @Override
     public String registerUser(UserDTO userDTO) {
 
@@ -48,7 +49,9 @@ public class UserServiceImpl implements UserService {
 
         if (passwordMatches) {
 
-            return "Login successful";
+           return jwtUtil.generateToken(
+        user.getUsername()
+);
         }
 
         return "Invalid credentials";
